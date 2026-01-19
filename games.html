@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игры - YouHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">
+                    <i class="fas fa-brain"></i>
+                </a>
+            </div>
+            <div class="nav-title">YouHelper</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="games.html" class="nav-link">Игры</a></li>
+                <li class="nav-item"><a href="calculators.html" class="nav-link">Калькуляторы</a></li>
+                <li class="nav-item"><a href="trainers.html" class="nav-link">Тренажёры</a></li>
+                <li class="nav-item theme-item">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Развивающие Игры</h1>
+            <p>Увлекательные игры для развития логики, внимания и творческого мышления</p>
+        </section>
+
+        <section class="games-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="tetris">
+                    <i class="fas fa-gamepad"></i>
+                    Тетрис
+                </button>
+                <button class="tab-btn" data-tab="memory">
+                    <i class="fas fa-memory"></i>
+                    Память
+                </button>
+                <button class="tab-btn" data-tab="find-differences">
+                    <i class="fas fa-search"></i>
+                    Найди лишнее
+                </button>
+            </div>
+
+            <div class="tabs-content">
+                <div class="tab-content active" id="tetris-tab">
+                    <div class="game-card">
+                        <div class="game-header">
+                            <h2><i class="fas fa-gamepad"></i> Тетрис</h2>
+                            <p>Классическая игра для развития логики и скорости реакции</p>
+                        </div>
+                        
+                        <div class="tetris-game">
+                            <div class="game-area">
+                                <div class="tetris-layout">
+                                    <div class="tetris-sidebar left-sidebar">
+                                        <div class="controls-info">
+                                            <h4>Управление:</h4>
+                                            <div class="control-item">
+                                                <span>← →</span>
+                                                <span>Движение</span>
+                                            </div>
+                                            <div class="control-item">
+                                                <span>↑</span>
+                                                <span>Поворот</span>
+                                            </div>
+                                            <div class="control-item">
+                                                <span>↓</span>
+                                                <span>Ускорить</span>
+                                            </div>
+                                            <div class="control-item">
+                                                <span>Пробел</span>
+                                                <span>Пауза</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="game-stats">
+                                            <div class="stat-item">
+                                                <span class="stat-label">Очки:</span>
+                                                <span class="stat-value" id="score">0</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-label">Уровень:</span>
+                                                <span class="stat-value" id="level">1</span>
+                                            </div>
+                                            <div class="stat-item">
+                                                <span class="stat-label">Линии:</span>
+                                                <span class="stat-value" id="lines">0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="tetris-center">
+                                        <div class="tetris-board-container">
+                                            <div class="tetris-board" id="tetris-board">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="game-controls">
+                                            <button class="control-btn" id="start-tetris">
+                                                <i class="fas fa-play"></i>
+                                                Начать игру
+                                            </button>
+                                            <button class="control-btn" id="pause-tetris" disabled>
+                                                <i class="fas fa-pause"></i>
+                                                Пауза
+                                            </button>
+                                            <button class="control-btn" id="reset-tetris">
+                                                <i class="fas fa-redo"></i>
+                                                Новая игра
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="tetris-sidebar right-sidebar">
+                                        <div class="next-piece-container">
+                                            <h4>Следующая фигура:</h4>
+                                            <div class="next-piece" id="next-piece">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="game-tips">
+                                            <h4>Советы:</h4>
+                                            <div class="tip-item">
+                                                <i class="fas fa-lightbulb"></i>
+                                                <span>Оставляйте отверстия для длинных фигур</span>
+                                            </div>
+                                            <div class="tip-item">
+                                                <i class="fas fa-lightbulb"></i>
+                                                <span>Старайтесь собирать по 4 линии сразу</span>
+                                            </div>
+                                            <div class="tip-item">
+                                                <i class="fas fa-lightbulb"></i>
+                                                <span>Планируйте расположение фигур заранее</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="game-pause" id="game-pause">
+                                <div class="pause-content">
+                                    <h3>ПАУЗА</h3>
+                                    <p>Нажмите ПРОБЕЛ для продолжения</p>
+                                </div>
+                            </div>
+
+                            <div class="game-over" id="game-over">
+                                <div class="game-over-content">
+                                    <h3>ИГРА ОКОНЧЕНА</h3>
+                                    <p>Ваш счет: <span id="final-score">0</span></p>
+                                    <p>Собрано линий: <span id="final-lines">0</span></p>
+                                    <button class="control-btn" id="restart-tetris">
+                                        <i class="fas fa-redo"></i>
+                                        Играть снова
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="memory-tab">
+                <div class="game-card">
+                <div class="game-header">
+                <h2><i class="fas fa-memory"></i> Поиск пар чисел</h2>
+                <p>Тренируйте память, находя пары одинаковых чисел</p>
+        </div>
+        
+        <div class="memory-game">
+            <div class="game-area">
+                <div class="difficulty-selection">
+                    <h3>Уровень сложности:</h3>
+                    <div class="difficulty-options">
+                        <button class="difficulty-btn active" data-difficulty="easy">Легкий (4×4)</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Средний (6×6)</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Сложный (8×8)</button>
+                    </div>
+                </div>
+
+                <div class="memory-board-container">
+                    <div class="memory-board" id="memory-board">
+                    </div>
+                </div>
+
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="info-label">Время:</span>
+                        <span class="info-value" id="memory-timer">00:00</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ходы:</span>
+                        <span class="info-value" id="memory-moves">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Найдено пар:</span>
+                        <span class="info-value" id="memory-pairs">0/8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-controls">
+                <button class="control-btn" id="start-memory">
+                    <i class="fas fa-play"></i>
+                    Начать игру
+                </button>
+                <button class="control-btn" id="reset-memory">
+                    <i class="fas fa-redo"></i>
+                    Новая игра
+                </button>
+            </div>
+
+            <div class="game-result" id="memory-result">
+                <div class="result-content">
+                    <h3>Победа! 🎉</h3>
+                    <p>Все пары найдены!</p>
+                    <p>Время: <span id="final-memory-time">00:00</span></p>
+                    <p>Ходы: <span id="final-memory-moves">0</span></p>
+                    <button class="control-btn" id="restart-memory">
+                        <i class="fas fa-redo"></i>
+                        Играть снова
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="find-differences-tab">
+    <div class="game-card">
+        <div class="game-header">
+            <h2><i class="fas fa-search-minus"></i> Найди лишнее</h2>
+            <p>Развивайте логическое мышление, находя элемент, который не подходит к остальным</p>
+        </div>
+        
+        <div class="find-odd-game">
+            <div class="game-area">
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="info-label">Очки:</span>
+                        <span class="info-value" id="odd-score">0</span>
+                </div>
+                    <div class="info-item">
+                        <span class="info-label">Правильно:</span>
+                        <span class="info-value" id="odd-correct">0</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <h3 id="odd-question">Нажмите "Начать игру"</h3>
+                </div>
+
+                <div class="elements-container" id="odd-elements">
+                    <p>Нажмите "Начать игру" чтобы начать</p>
+                </div>
+
+                <div class="feedback" id="odd-feedback" style="display: none;">
+                    <p id="feedback-text"></p>
+                </div>
+            </div>
+
+<div class="game-controls">
+    <button class="control-btn" id="start-odd">
+        <i class="fas fa-play"></i>
+        Начать игру
+    </button>
+    <button class="control-btn" id="reset-odd">
+        <i class="fas fa-redo"></i>
+        Новая игра
+    </button>
+</div>
+        </div>
+    </div>
+</div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="privacy.html" class="footer-link">Политика конфиденциальности</a>
+            <p>&copy; YouHelper. Сделано учеником 104 школы г. Воронеж.</p>
+        </div>
+    </footer>
+
+<script src="script.js"></script>
+<script src="tetris.js"></script>
+<script src="memory-game.js"></script>
+<script src="odd-one-out.js"></script>
+<script src="tabs-games.js"></script>
+
+</body>
+</html>

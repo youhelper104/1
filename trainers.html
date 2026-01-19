@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажёры - YouHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">
+                    <i class="fas fa-brain"></i>
+                </a>
+            </div>
+            <div class="nav-title">YouHelper</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="games.html" class="nav-link">Игры</a></li>
+                <li class="nav-item"><a href="calculators.html" class="nav-link">Калькуляторы</a></li>
+                <li class="nav-item"><a href="trainers.html" class="nav-link">Тренажёры</a></li>
+                <li class="nav-item theme-item">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Обучающие Тренажёры</h1>
+            <p>Тренировки для закрепления знаний и развития навыков</p>
+        </section>
+        
+        <section class="trainer-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="multiplication">
+                    <i class="fas fa-times-circle"></i>
+                    Таблица умножения
+                </button>
+                <button class="tab-btn" data-tab="spelling">
+                    <i class="fas fa-spell-check"></i>
+                    Правописание
+                </button>
+                <button class="tab-btn" data-tab="reaction">
+                    <i class="fas fa-clock"></i>
+                    Скорость реакции
+                </button>
+            </div>
+
+            <div class="tabs-content">
+<div class="tab-content active" id="multiplication-tab">
+    <div class="trainer-card">
+        <div class="trainer-header">
+            <h2><i class="fas fa-times-circle"></i> Тренажёр таблицы умножения</h2>
+            <p>Тренируйте умножение чисел и улучшайте математические навыки</p>
+        </div>
+        
+        <div class="multiplication-trainer new-layout">
+            <div class="trainer-main-content">
+                <div class="level-settings">
+                    <h3>Выберите уровень сложности:</h3>
+                    <div class="level-options">
+                        <button class="level-btn active" data-level="1-10">1-10</button>
+                        <button class="level-btn" data-level="1-12">1-12</button>
+                        <button class="level-btn" data-level="6-15">6-15</button>
+                        <button class="level-btn" data-level="10-20">10-20</button>
+                    </div>
+                </div>
+
+                <div class="exercise-area">
+                    <div class="current-example">
+                        <div class="example-text" id="example-text">7 × 8 = ?</div>
+                        <div class="user-answer">
+                            <input type="text" id="answer-input" placeholder="Введите ответ" inputmode="numeric" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-feedback" id="result-feedback">
+                    <div class="feedback-text"></div>
+                    <div class="correct-answer"></div>
+                </div>
+
+                <div class="trainer-controls">
+                    <button class="control-btn" id="new-example">
+                        <i class="fas fa-redo"></i>
+                        Новый пример
+                    </button>
+                    <button class="control-btn reset" id="reset-stats">
+                        <i class="fas fa-trash"></i>
+                        Сбросить статистику
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-sidebar">
+                <div class="stats-card">
+                    <h3>Статистика</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon correct">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Правильно</div>
+                                <div class="stat-value" id="correct-count">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon wrong">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Неправильно</div>
+                                <div class="stat-value" id="wrong-count">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon total">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Всего</div>
+                                <div class="stat-value" id="total-count">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon level">
+                                <i class="fas fa-signal"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Уровень</div>
+                                <div class="stat-value" id="current-level">1-10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Как играть?</h3>
+                    <div class="info-content">
+                        <p>Введите ответ в поле и нажмите Enter. Проверка происходит автоматически!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div class="tab-content" id="spelling-tab">
+                <div class="trainer-card">
+                <div class="trainer-header">
+            <h2><i class="fas fa-spell-check"></i> Тренажёр правописания</h2>
+            <p>Улучшайте грамотность и расширяйте словарный запас</p>
+        </div>
+        
+        <div class="spelling-trainer new-layout">
+            <div class="trainer-main-content">
+                <div class="exercise-area">
+                    <div class="word-display">
+                        <div class="word-with-gaps" id="word-with-gaps">
+                        </div>
+                        <div class="word-hint" id="word-hint">
+                            Предмет мебели для сна
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-feedback" id="spelling-feedback">
+                    <div class="feedback-text"></div>
+                    <div class="correct-answer"></div>
+                </div>
+
+                <div class="trainer-controls">
+                    <button class="control-btn" id="next-spelling-word">
+                        <i class="fas fa-forward"></i>
+                        Следующее слово
+                    </button>
+                    <button class="control-btn reset" id="reset-spelling-stats">
+                        <i class="fas fa-trash"></i>
+                        Сбросить статистику
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-sidebar">
+                <div class="stats-card">
+                    <h3>Статистика</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon correct">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Правильно</div>
+                                <div class="stat-value" id="spelling-correct">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon wrong">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Неправильно</div>
+                                <div class="stat-value" id="spelling-wrong">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon total">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Всего попыток</div>
+                                <div class="stat-value" id="spelling-total">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Как играть?</h3>
+                    <div class="info-content">
+                        <p>Введите пропущенную букву в поле. Проверка происходит автоматически!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="reaction-tab">
+    <div class="trainer-card">
+        <div class="trainer-header">
+            <h2><i class="fas fa-clock"></i> Тренажёр скорости реакции</h2>
+            <p>Развивайте внимание, концентрацию и быстроту реакции</p>
+        </div>
+        
+        <div class="reaction-trainer new-layout">
+            <div class="trainer-main-content">
+                <div class="game-type">
+                    <h3>Выберите игру:</h3>
+                    <div class="type-options">
+                        <button class="type-btn active" data-type="click-test">
+                            <i class="fas fa-mouse"></i>
+                            Тест на клик
+                        </button>
+                        <button class="type-btn" data-type="sequence-test">
+                            <i class="fas fa-list-ol"></i>
+                            Числовая последовательность
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-content click-test-game active">
+                    <div class="exercise-area">
+                        <div class="game-instructions">
+                            <p>Нажмите на кнопку, когда она станет <span class="highlight">зелёной</span>!</p>
+                        </div>
+                        <div class="reaction-area">
+                            <button class="reaction-btn" id="click-test-btn">
+                                ЖДИ СИГНАЛА...
+                            </button>
+                        </div>
+                        <div class="result-display" id="click-result">
+                            Ваша реакция: <span class="time-value">0 мс</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-content sequence-test-game">
+                    <div class="exercise-area">
+                        <div class="game-instructions">
+                            <p>Нажимайте числа по порядку как можно быстрее!</p>
+                        </div>
+                        <div class="sequence-grid" id="sequence-grid">
+                        </div>
+                        <div class="result-display" id="sequence-result">
+                            Время: <span class="time-value">0 мс</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trainer-controls">
+                    <button class="control-btn" id="start-game">
+                        <i class="fas fa-play"></i>
+                        Начать игру
+                    </button>
+                    <button class="control-btn reset" id="reset-reaction-stats">
+                        <i class="fas fa-trash"></i>
+                        Сбросить статистику
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-sidebar">
+                <div class="stats-card">
+                    <h3>Статистика</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon best">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Лучшее время</div>
+                                <div class="stat-value" id="best-time">0 мс</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon average">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Среднее время</div>
+                                <div class="stat-value" id="avg-time">0 мс</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon total">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <div class="stat-label">Попытки</div>
+                                <div class="stat-value" id="attempts-count">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-card">
+                    <h3>Лучшие результаты</h3>
+                    <div class="leaderboard-list" id="leaderboard">
+                        <div class="leaderboard-item">1. ---</div>
+                        <div class="leaderboard-item">2. ---</div>
+                        <div class="leaderboard-item">3. ---</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Как играть?</h3>
+                    <div class="info-content">
+                        <p><strong>Тест на клик:</strong> Ждите зелёного сигнала и кликайте как можно быстрее.</p>
+                        <p><strong>Числовая последовательность:</strong> Нажимайте числа от 1 до 9 по порядку.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="privacy.html" class="footer-link">Политика конфиденциальности</a>
+            <p>&copy; YouHelper. Сделано учеником 104 школы г. Воронеж.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="multiplication-trainer.js"></script>
+    <script src="tabs-trainers.js"></script>
+    <script src="spelling-trainer.js"></script>
+    <script src="reaction-trainer.js"></script>
+</body>
+</html>

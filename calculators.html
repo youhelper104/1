@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькуляторы - YouHelper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="index.html" class="logo-link">
+                    <i class="fas fa-brain"></i>
+                </a>
+            </div>
+            <div class="nav-title">YouHelper</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="games.html" class="nav-link">Игры</a></li>
+                <li class="nav-item"><a href="calculators.html" class="nav-link">Калькуляторы</a></li>
+                <li class="nav-item"><a href="trainers.html" class="nav-link">Тренажёры</a></li>
+                <li class="nav-item theme-item">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Полезные Калькуляторы</h1>
+            <p>Выберите нужный калькулятор для решения математических задач</p>
+        </section>
+
+        <section class="calculator-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="basic">
+                    <i class="fas fa-calculator"></i>
+                    Простой калькулятор
+                </button>
+                <button class="tab-btn" data-tab="area">
+                    <i class="fas fa-ruler-combined"></i>
+                    Калькулятор площадей
+                </button>
+                <button class="tab-btn" data-tab="percentage">
+                    <i class="fas fa-percentage"></i>
+                    Проценты и дроби
+                </button>
+            </div>
+
+            <div class="tabs-content">
+                <div class="tab-content active" id="basic-tab">
+                    <div class="calculator-wrapper">
+                        <div class="calculator-header-main">
+                            <h2><i class="fas fa-calculator"></i> Простой калькулятор</h2>
+                            <p>Выполняйте базовые математические операции</p>
+                        </div>
+                        
+                        <div class="calculator-card new-layout">
+                            <div class="history-sidebar">
+                                <div class="stats-card">
+                                    <h3>История вычислений</h3>
+                                    <div class="history-list" id="calc-history">
+                                    </div>
+                                    <button class="control-btn" id="clear-history" style="margin-top: 10px; width: 100%;">
+                                        <i class="fas fa-trash"></i> Очистить историю
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="calculator-main">
+                                <div class="calculator">
+                                    <div class="calculator-display">
+                                        <div class="previous-operation"></div>
+                                        <div class="current-operation" id="display">0</div>
+                                    </div>
+                                    
+                                    <div class="calculator-buttons">
+                                        <button class="calc-btn clear" data-action="clear">C</button>
+                                        <button class="calc-btn clear" data-action="clear-entry">CE</button>
+                                        <button class="calc-btn operator" data-action="backspace">⌫</button>
+                                        <button class="calc-btn operator" data-action="divide">/</button>
+                                        
+                                        <button class="calc-btn number" data-number="7">7</button>
+                                        <button class="calc-btn number" data-number="8">8</button>
+                                        <button class="calc-btn number" data-number="9">9</button>
+                                        <button class="calc-btn operator" data-action="multiply">×</button>
+                                        
+                                        <button class="calc-btn number" data-number="4">4</button>
+                                        <button class="calc-btn number" data-number="5">5</button>
+                                        <button class="calc-btn number" data-number="6">6</button>
+                                        <button class="calc-btn operator" data-action="subtract">−</button>
+                                        
+                                        <button class="calc-btn number" data-number="1">1</button>
+                                        <button class="calc-btn number" data-number="2">2</button>
+                                        <button class="calc-btn number" data-number="3">3</button>
+                                        <button class="calc-btn operator" data-action="add">+</button>
+                                        
+                                        <button class="calc-btn number zero" data-number="0">0</button>
+                                        <button class="calc-btn number" data-number=".">.</button>
+                                        <button class="calc-btn equals" data-action="calculate">=</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-sidebar">
+                                <div class="info-card">
+                                    <h3>Подсказки</h3>
+                                    <div class="info-content">
+                                        <p><strong>Быстрые клавиши:</strong></p>
+                                        <p>Цифры 0-9, +, -, *, /</p>
+                                        <p>Enter = равно</p>
+                                        <p>Esc = очистить</p>
+                                        <p>Backspace = удалить</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="area-tab">
+                    <div class="calculator-wrapper">
+                        <div class="calculator-header-main">
+                            <h2><i class="fas fa-ruler-combined"></i> Калькулятор площадей</h2>
+                            <p>Вычисление площадей различных геометрических фигур</p>
+                        </div>
+                        
+                        <div class="calculator-card new-layout">
+                            <div class="history-sidebar">
+                                <div class="stats-card">
+                                    <h3>История вычислений</h3>
+                                    <div class="history-list" id="area-history">
+                                    </div>
+                                    <button class="control-btn" id="clear-area-history" style="margin-top: 10px; width: 100%;">
+                                        <i class="fas fa-trash"></i> Очистить историю
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="calculator-main">
+                                <div class="area-calculator">
+                                    <div class="shape-selector">
+                                        <div class="shape-options">
+                                            <button class="shape-btn active" data-shape="square">
+                                                <i class="fas fa-square"></i>
+                                                <span>Квадрат</span>
+                                            </button>
+                                            <button class="shape-btn" data-shape="rectangle">
+                                                <i class="fas fa-rectangle-landscape"></i>
+                                                <span>Прямоугольник</span>
+                                            </button>
+                                            <button class="shape-btn" data-shape="triangle">
+                                                <i class="fas fa-shapes"></i>
+                                                <span>Треугольник</span>
+                                            </button>
+                                            <button class="shape-btn" data-shape="circle">
+                                                <i class="fas fa-circle"></i>
+                                                <span>Круг</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="shape-inputs">
+                                        <div class="input-group square-inputs active">
+                                            <div class="input-field">
+                                                <label for="square-side">Сторона:</label>
+                                                <input type="text" id="square-side" placeholder="Введите длину стороны" inputmode="decimal">
+                                                <span class="unit">см</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group rectangle-inputs">
+                                            <div class="input-field">
+                                                <label for="rectangle-length">Длина:</label>
+                                                <input type="text" id="rectangle-length" placeholder="Введите длину" inputmode="decimal">
+                                                <span class="unit">см</span>
+                                            </div>
+                                            <div class="input-field">
+                                                <label for="rectangle-width">Ширина:</label>
+                                                <input type="text" id="rectangle-width" placeholder="Введите ширину" inputmode="decimal">
+                                                <span class="unit">см</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group triangle-inputs">
+                                            <div class="input-field">
+                                                <label for="triangle-base">Основание:</label>
+                                                <input type="text" id="triangle-base" placeholder="Введите основание" inputmode="decimal">
+                                                <span class="unit">см</span>
+                                            </div>
+                                            <div class="input-field">
+                                                <label for="triangle-height">Высота:</label>
+                                                <input type="text" id="triangle-height" placeholder="Введите высоту" inputmode="decimal">
+                                                <span class="unit">см</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group circle-inputs">
+                                            <div class="input-field">
+                                                <label for="circle-radius">Радиус:</label>
+                                                <input type="text" id="circle-radius" placeholder="Введите радиус" inputmode="decimal">
+                                                <span class="unit">см</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="calculation-section">
+                                        <button class="calculate-btn" id="calculate-area">
+                                            <i class="fas fa-calculator"></i>
+                                            Вычислить площадь
+                                        </button>
+                                        
+                                        <div class="main-result-area">
+                                            <div class="result-value-large" id="area-result">0</div>
+                                            <div class="result-unit-large">см²</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-sidebar">
+                                <div class="info-card">
+                                    <h3>Формулы площадей</h3>
+                                    <div class="info-content">
+                                        <p><strong>Квадрат:</strong> S = a²</p>
+                                        <p><strong>Прямоугольник:</strong> S = a × b</p>
+                                        <p><strong>Треугольник:</strong> S = (a × h) ÷ 2</p>
+                                        <p><strong>Круг:</strong> S = π × r²</p>
+                                        <p><strong>π ≈ 3.14159</strong></p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>О формуле</h3>
+                                    <div class="info-content">
+                                        <p id="formula-description">Площадь квадрата равна квадрату длины его стороны.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="percentage-tab">
+                    <div class="calculator-wrapper">
+                        <div class="calculator-header-main">
+                            <h2><i class="fas fa-percentage"></i> Проценты и дроби</h2>
+                            <p>Работа с процентами, дробями и десятичными числами</p>
+                        </div>
+                        
+                        <div class="calculator-card new-layout">
+                            <div class="history-sidebar">
+                                <div class="stats-card">
+                                    <h3>История результатов</h3>
+                                    <div class="history-list" id="percentage-results">
+                                    </div>
+                                    <button class="control-btn" id="clear-percentage-history" style="margin-top: 10px; width: 100%;">
+                                        <i class="fas fa-trash"></i> Очистить историю
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="calculator-main">
+                                <div class="percentage-calculator">
+                                    <div class="calc-type-selector">
+                                        <div class="type-options">
+                                            <button class="type-btn active" data-type="percent-of">
+                                                <i class="fas fa-calculator"></i>
+                                                <span>% от числа</span>
+                                            </button>
+                                            <button class="type-btn" data-type="number-from-percent">
+                                                <i class="fas fa-search"></i>
+                                                <span>Число из %</span>
+                                            </button>
+                                            <button class="type-btn" data-type="percentage-change">
+                                                <i class="fas fa-exchange-alt"></i>
+                                                <span>Изменение в %</span>
+                                            </button>
+                                            <button class="type-btn" data-type="fraction-convert">
+                                                <i class="fas fa-divide"></i>
+                                                <span>Дроби</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="type-inputs percent-of-inputs active">
+                                        <div class="input-row">
+                                            <div class="input-field">
+                                                <label for="percent-value">Процент:</label>
+                                                <input type="text" id="percent-value" placeholder="Введите процент" inputmode="decimal">
+                                                <span class="unit">%</span>
+                                            </div>
+                                            <div class="input-field">
+                                                <label for="base-number">Число:</label>
+                                                <input type="text" id="base-number" placeholder="Введите число" inputmode="decimal">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="type-inputs number-from-percent-inputs">
+                                        <div class="input-row">
+                                            <div class="input-field">
+                                                <label for="partial-value">Часть числа:</label>
+                                                <input type="text" id="partial-value" placeholder="Введите часть" inputmode="decimal">
+                                            </div>
+                                            <div class="input-field">
+                                                <label for="total-percent">Процент:</label>
+                                                <input type="text" id="total-percent" placeholder="Введите процент" inputmode="decimal">
+                                                <span class="unit">%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="type-inputs percentage-change-inputs">
+                                        <div class="input-row">
+                                            <div class="input-field">
+                                                <label for="old-value">Начальное значение:</label>
+                                                <input type="text" id="old-value" placeholder="Введите начальное" inputmode="decimal">
+                                            </div>
+                                            <div class="input-field">
+                                                <label for="new-value">Новое значение:</label>
+                                                <input type="text" id="new-value" placeholder="Введите новое" inputmode="decimal">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="type-inputs fraction-convert-inputs">
+                                        <div class="input-row">
+                                            <div class="input-field">
+                                                <label for="numerator">Числитель:</label>
+                                                <input type="text" id="numerator" placeholder="Введите числитель" inputmode="decimal">
+                                            </div>
+                                            <div class="input-field">
+                                                <label for="denominator">Знаменатель:</label>
+                                                <input type="text" id="denominator" placeholder="Введите знаменатель" inputmode="decimal">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="calculation-section">
+                                        <button class="calculate-btn" id="calculate-percentage">
+                                            <i class="fas fa-calculator"></i>
+                                            Вычислить
+                                        </button>
+                                        
+                                        <div class="main-result-percentage">
+                                            <div class="result-value-large" id="percentage-result">0</div>
+                                            <div class="result-details" id="result-details"></div>
+                                        </div>
+
+                                        <div class="additional-info-compact">
+                                            <div class="info-row">
+                                                <span class="info-label">Десятичная дробь:</span>
+                                                <span class="info-value" id="decimal-result">0</span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="info-label">Обычная дробь:</span>
+                                                <span class="info-value" id="fraction-result">0/1</span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="info-label">Процент:</span>
+                                                <span class="info-value" id="percent-result">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="info-sidebar">
+                                <div class="info-card">
+                                    <h3>Тип вычисления</h3>
+                                    <div class="info-content">
+                                        <p id="type-description">Вычисляет процент от заданного числа. Например: 20% от 150 = 30.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Формулы</h3>
+                                    <div class="info-content">
+                                        <p><strong>% от числа:</strong> (Процент × Число) ÷ 100</p>
+                                        <p><strong>Число из %:</strong> (Часть × 100) ÷ Процент</p>
+                                        <p><strong>Изменение в %:</strong> ((Новое - Начальное) ÷ Начальное) × 100</p>
+                                        <p><strong>Дроби:</strong> Числитель ÷ Знаменатель</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-card">
+                                    <h3>Полезные факты</h3>
+                                    <div class="info-content">
+                                        <p><strong>1%</strong> = 1/100 = 0.01</p>
+                                        <p><strong>25%</strong> = 1/4 = 0.25</p>
+                                        <p><strong>50%</strong> = 1/2 = 0.5</p>
+                                        <p><strong>75%</strong> = 3/4 = 0.75</p>
+                                        <p><strong>100%</strong> = 1</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="privacy.html" class="footer-link">Политика конфиденциальности</a>
+            <p>&copy; YouHelper. Сделано учеником 104 школы г. Воронеж.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="calculator.js"></script>
+    <script src="area-calculator.js"></script>
+    <script src="percentage-calculator.js"></script>
+    <script src="tabs.js"></script>
+</body>
+</html>

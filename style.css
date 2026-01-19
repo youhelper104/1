@@ -1,0 +1,5610 @@
+/* Подключаем красивый шрифт */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&display=swap');
+
+/* Начальные настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+    transition: all 0.3s ease-in-out;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Светлая тема */
+.light-theme {
+    --bg-color: #E1D4C2;
+    --text-color: #291C0E;
+    --accent-color: #6E473B;
+    --card-bg: #BEB5A9;
+    --nav-bg: #A78D78;
+    --footer-bg: #A78D78;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --hover-effect: rgba(41, 28, 14, 0.1);
+    --gradient: linear-gradient(135deg, #E1D4C2 0%, #D5C8B5 50%, #C9BCA8 100%);
+}
+
+/* Тёмная тема */
+.dark-theme {
+    --bg-color: #1a1a1a;
+    --text-color: #f5f5f5;
+    --accent-color: #d4a574;
+    --card-bg: #2d2d2d;
+    --nav-bg: #3a3a3a;
+    --footer-bg: #3a3a3a;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --hover-effect: rgba(245, 245, 245, 0.1);
+    --gradient: linear-gradient(135deg, #2a2a2a 0%, #242424 50%, #1e1e1e 100%);
+}
+
+/* Применяем переменные */
+body {
+    background: var(--gradient);
+    color: var(--text-color);
+    background-attachment: fixed;
+}
+
+/* Стили для навбара - одинаковые сверху и снизу */
+.navbar, footer {
+    background-color: var(--nav-bg);
+    box-shadow: var(--shadow);
+    padding: 0.8rem 5%;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Сетка для навбара */
+.navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Логотип */
+.nav-logo .logo-link {
+    color: var(--text-color);
+    font-size: 1.6rem;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-logo .logo-link:hover {
+    transform: scale(1.1);
+}
+
+/* Название по центру */
+.nav-title {
+    justify-self: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* Меню справа */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    justify-self: end;
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-link:hover {
+    background-color: var(--hover-effect);
+    transform: translateY(-1px);
+}
+
+/* Кнопка темы */
+.theme-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+    background-color: var(--hover-effect);
+}
+
+/* Бургер-меню */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    justify-self: end;
+    align-items: center;
+    height: 100%;
+}
+
+.bar {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    margin: 3px 0;
+    background-color: var(--text-color);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+/* Основной контент */
+.container {
+    padding: 2rem 5%;
+    flex: 1;
+    width: 100%;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 3rem 0;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--accent-color), var(--text-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Карточки */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card h2 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.feature-card i {
+    font-size: 1.2rem;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.7rem 1.8rem;
+    background-color: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    border: 2px solid var(--accent-color);
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+/* Футер */
+footer {
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-link {
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+}
+
+.footer-link:hover {
+    color: var(--accent-color);
+}
+
+footer p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .navbar {
+        grid-template-columns: auto 1fr auto;
+        padding: 0.7rem 5%;
+        min-height: 55px;
+    }
+
+    .nav-title {
+        font-size: 1.4rem;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 55px;
+        flex-direction: column;
+        background-color: var(--nav-bg);
+        width: 100%;
+        text-align: center;
+        transition: left 0.3s ease;
+        gap: 0;
+        padding: 1rem 0;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-item {
+        margin: 0.3rem 0;
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 0.8rem 1rem;
+        border-radius: 0;
+        justify-content: center;
+    }
+
+    /* Исправление для кнопки темы в мобильном меню - она теперь по центру */
+    .theme-item {
+        display: flex;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+
+    .theme-item .theme-btn {
+        width: auto;
+        padding: 0.8rem 1.5rem;
+        border-radius: 20px;
+        background-color: var(--hover-effect);
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .feature-card {
+        padding: 1.5rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .hamburger.active .bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger.active .bar:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0.6rem 5%;
+        min-height: 50px;
+    }
+    
+    .nav-title {
+        font-size: 1.3rem;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-card {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* Плавный скролл */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Дисплей калькулятора */
+.previous-operation {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    min-height: 1rem;
+}
+
+.current-operation {
+    font-size: 1.8rem;
+    font-weight: 600;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+/* Кнопки калькулятора */
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.calc-btn {
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--hover-effect);
+}
+
+.calc-btn:hover {
+    transform: translateY(-2px);
+    background: var(--hover-effect);
+}
+
+.calc-btn:active {
+    transform: translateY(0);
+}
+
+/* Специальные стили для разных типов кнопок */
+.calc-btn.number {
+    background: var(--bg-color);
+}
+
+.calc-btn.operator {
+    background: var(--accent-color);
+    color: white;
+}
+
+.calc-btn.operator:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.calc-btn.equals {
+    background: var(--accent-color);
+    color: white;
+    grid-column: span 1;
+}
+
+.calc-btn.equals:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.calc-btn.clear {
+    background: #e74c3c;
+    color: white;
+}
+
+.calc-btn.clear:hover {
+    background: #c0392b;
+}
+
+.calc-btn.zero {
+    grid-column: span 2;
+}
+
+/* Анимации для калькулятора */
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.calc-btn:active {
+    animation: buttonPress 0.1s ease;
+}
+
+/* Стили для текстовых полей ввода */
+.input-field input[type="text"] {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--hover-effect);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    -webkit-appearance: none; /* Убирает стили по умолчанию в Safari */
+    -moz-appearance: textfield; /* Убирает стрелки в Firefox */
+}
+
+/* Убираем стрелки у числовых полей в Chrome, Safari, Edge */
+.input-field input[type="number"]::-webkit-outer-spin-button,
+.input-field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Убираем стрелки в Firefox */
+.input-field input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(110, 71, 59, 0.2);
+}
+
+/* Сообщение об ошибке */
+.error-message {
+    display: none;
+    background: #e74c3c;
+    color: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Улучшения для мобильной клавиатуры */
+.input-field input {
+    font-size: 16px; /* Предотвращает масштабирование в iOS */
+}
+
+/* Стили для активного поля ввода */
+.input-field input:focus {
+    background: var(--bg-color);
+}
+
+/* Плейсхолдеры */
+.input-field input::placeholder {
+    color: var(--text-color);
+    opacity: 0.5;
+}
+
+/* Улучшения для разных состояний */
+.input-field input:invalid {
+    border-color: #e74c3c;
+}
+
+.input-field input:valid {
+    border-color: #27ae60;
+}
+
+/* Адаптивность для полей ввода */
+@media (max-width: 768px) {
+    .input-field input {
+        padding: 1rem;
+        font-size: 16px; /* Важно для iOS чтобы не увеличивался шрифт */
+    }
+    
+    .input-field .unit {
+        right: 1rem;
+    }
+}
+
+/* Подсветка активного поля */
+.input-field:focus-within label {
+    color: var(--accent-color);
+}
+
+.input-field:focus-within .unit {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+/* Стили для вкладок калькуляторов */
+.calculator-tabs {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-top: 2rem;
+}
+
+.tabs-header {
+    display: flex;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--hover-effect);
+    overflow-x: auto;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 1.2rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+.tab-btn:hover {
+    background: var(--hover-effect);
+}
+
+.tab-btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+.tab-btn i {
+    font-size: 1.1rem;
+}
+
+.tabs-content {
+    padding: 0;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Стили для заглушки "Скоро будет" */
+.coming-soon {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.coming-soon i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.coming-soon h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* Адаптивность для вкладок */
+@media (max-width: 768px) {
+    .tabs-header {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        min-width: auto;
+        padding: 1rem 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .tab-btn i {
+        font-size: 1rem;
+    }
+    
+    .coming-soon {
+        padding: 3rem 1rem;
+    }
+    
+    .coming-soon i {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tab-btn {
+        padding: 0.8rem 0.3rem;
+        font-size: 0.8rem;
+    }
+    
+    .tab-btn span {
+        display: none;
+    }
+    
+    .tab-btn i {
+        font-size: 1.2rem;
+    }
+}
+
+/* Стили для калькулятора процентов и дробей */
+.percentage-calculator {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Выбор типа вычисления */
+.calc-type-selector {
+    margin-bottom: 1.5rem;
+}
+
+.type-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.type-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.type-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.type-btn.active {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+}
+
+.type-btn i {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Поля ввода для разных типов */
+.type-inputs {
+    display: none;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.type-inputs.active {
+    display: block;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Объяснение расчета */
+.calculation-explanation {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px dashed var(--hover-effect);
+    text-align: center;
+}
+
+.calculation-explanation .formula {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* Результат для процентов */
+.result-percentage {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    border: 1px solid var(--hover-effect);
+}
+
+.result-percentage .result-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.result-percentage .result-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.result-details {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+/* Дополнительная информация */
+.additional-info {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--hover-effect);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--hover-effect);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.info-value {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* Адаптивность для калькулятора процентов */
+@media (max-width: 768px) {
+    .type-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .type-btn {
+        padding: 0.8rem 0.5rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .type-btn i {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+    }
+    
+    .input-row {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    
+    .percentage-calculator {
+        padding: 1rem;
+    }
+    
+    .result-percentage .result-value {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .type-btn span {
+        font-size: 0.8rem;
+    }
+    
+    .type-btn i {
+        font-size: 1rem;
+    }
+    
+    .additional-info {
+        padding: 0.8rem;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+    }
+}
+
+/* Стили для тренажёров */
+.trainer-tabs {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-top: 2rem;
+}
+
+.trainer-tabs .tabs-header {
+    display: flex;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--hover-effect);
+    overflow-x: auto;
+}
+
+.trainer-tabs .tab-btn {
+    flex: 1;
+    padding: 1.2rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+.trainer-tabs .tab-btn:hover {
+    background: var(--hover-effect);
+}
+
+.trainer-tabs .tab-btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+.trainer-tabs .tabs-content {
+    padding: 0;
+}
+
+.trainer-tabs .tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.trainer-tabs .tab-content.active {
+    display: block;
+}
+
+/* Карточка тренажёра */
+.trainer-card {
+    padding: 2rem;
+}
+
+.trainer-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.trainer-header h2 {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.trainer-header p {
+    opacity: 0.8;
+    font-size: 1.1rem;
+}
+
+/* Стили для тренажёра умножения */
+.multiplication-trainer {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Настройки уровня */
+.level-settings {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.level-settings h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.level-options {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.level-btn {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.level-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.level-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* Текущий пример */
+.current-example {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--hover-effect);
+}
+
+.example-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+.user-answer {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.user-answer input {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.user-answer input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(110, 71, 59, 0.2);
+}
+
+.submit-btn {
+    padding: 1rem 1.5rem;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.submit-btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+}
+
+/* Результат */
+.result-feedback {
+    display: none;
+    background: var(--bg-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    border: 2px solid transparent;
+}
+
+.feedback-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.feedback-text.correct {
+    color: #27ae60;
+}
+
+.feedback-text.wrong {
+    color: #e74c3c;
+}
+
+.correct-answer {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* Управление */
+.trainer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.control-btn {
+    padding: 1rem 2rem;
+    border: 2px solid var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.control-btn:hover {
+    background: transparent;
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.control-btn.reset {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.control-btn.reset:hover {
+    background: transparent;
+    color: #e74c3c;
+}
+
+/* Адаптивность для тренажёров */
+@media (max-width: 768px) {
+    .trainer-tabs .tabs-header {
+        flex-direction: column;
+    }
+    
+    .trainer-tabs .tab-btn {
+        min-width: auto;
+        padding: 1rem 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .trainer-card {
+        padding: 1.5rem;
+    }
+    
+    .trainer-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .example-text {
+        font-size: 2.5rem;
+    }
+    
+    .user-answer {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .user-answer input {
+        width: 100%;
+    }
+    
+    .trainer-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-btn {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+    
+    .table-grid {
+        grid-template-columns: repeat(6, 1fr);
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .trainer-tabs .tab-btn span {
+        display: none;
+    }
+    
+    .trainer-tabs .tab-btn i {
+        font-size: 1.2rem;
+    }
+    
+    .example-text {
+        font-size: 2rem;
+    }
+    
+    .level-options {
+        gap: 0.5rem;
+    }
+    
+    .level-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .table-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* Стили для тренажёра правописания */
+.spelling-trainer {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Тип упражнения */
+.exercise-type {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.exercise-type h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.spelling-trainer .type-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.spelling-trainer .type-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.spelling-trainer .type-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.spelling-trainer .type-btn.active {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+}
+
+.spelling-trainer .type-btn i {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Содержимое упражнений */
+.exercise-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.exercise-content.active {
+    display: block;
+}
+
+/* Отображение слова */
+.word-display {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--hover-effect);
+}
+
+.word-with-gaps {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+}
+
+.word-question {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.word-hint {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Буквы для упражнения "Слово из букв" */
+.letters-container {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+    flex-wrap: wrap;
+}
+
+.letter {
+    padding: 1rem;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    min-width: 50px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Секция ответа */
+.answer-section {
+    background: var(--bg-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--hover-effect);
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.input-group input {
+    width: 100%;
+    max-width: 200px;
+    padding: 1rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1.2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(110, 71, 59, 0.2);
+}
+
+/* Контейнер выбора */
+.choices-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.choice-btn {
+    padding: 1.5rem 1rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.choice-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.choice-btn.correct-choice {
+    background: #27ae60;
+    color: white;
+    border-color: #27ae60;
+}
+
+.choice-btn.wrong-choice {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+.choice-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Адаптивность для тренажёра правописания */
+@media (max-width: 768px) {
+    .spelling-trainer .type-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .spelling-trainer .type-btn {
+        padding: 0.8rem 0.5rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .spelling-trainer .type-btn i {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+    }
+    
+    .word-with-gaps {
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+    }
+    
+    .choices-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .letter {
+        padding: 0.8rem;
+        font-size: 1.2rem;
+        min-width: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .spelling-trainer .type-btn span {
+        font-size: 0.8rem;
+    }
+    
+    .word-with-gaps {
+        font-size: 1.5rem;
+    }
+    
+    .word-question {
+        font-size: 1.1rem;
+    }
+    
+    .letter {
+        padding: 0.6rem;
+        font-size: 1rem;
+        min-width: 35px;
+    }
+}
+
+/* Стили для интерактивных пропусков в словах */
+.word-with-gaps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.word-letter {
+    display: inline-block;
+}
+
+.gap-input {
+    width: 50px;
+    height: 60px;
+    border: 3px solid var(--accent-color);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.gap-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: var(--card-bg);
+    box-shadow: 0 0 10px rgba(110, 71, 59, 0.3);
+}
+
+.gap-input.correct-gap {
+    background: #27ae60;
+    color: white;
+    border-color: #27ae60;
+}
+
+.gap-input.wrong-gap {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+/* Адаптивность для интерактивных пропусков */
+@media (max-width: 768px) {
+    .word-with-gaps {
+        font-size: 2rem;
+    }
+    
+    .gap-input {
+        width: 40px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .word-with-gaps {
+        font-size: 1.5rem;
+    }
+    
+    .gap-input {
+        width: 35px;
+        height: 45px;
+        font-size: 1.3rem;
+    }
+}
+
+/* Стили для тренажёра скорости реакции */
+.reaction-trainer {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Тип игры */
+.game-type {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.game-type h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.reaction-trainer .type-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+}
+
+.reaction-trainer .type-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.reaction-trainer .type-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.reaction-trainer .type-btn.active {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+}
+
+.reaction-trainer .type-btn i {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Содержимое игр */
+.game-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.game-content.active {
+    display: block;
+}
+
+/* Инструкции */
+.game-instructions {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--hover-effect);
+}
+
+.game-instructions p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Область реакции */
+.reaction-area {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.reaction-btn {
+    padding: 2rem 4rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 15px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.reaction-btn.ready {
+    background: #2ecc71;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+}
+
+.reaction-btn:active {
+    transform: scale(0.95);
+}
+
+/* Цветовая сетка */
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.color-box {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.color-box.active {
+    transform: scale(1.1);
+    border-color: var(--text-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.color-box:hover {
+    transform: scale(1.05);
+}
+
+/* Числовая последовательность */
+.sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.number-box {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border: 2px solid var(--hover-effect);
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.number-box:hover {
+    background: var(--hover-effect);
+    transform: translateY(-2px);
+}
+
+.number-box.correct {
+    background: #2ecc71;
+    color: white;
+    border-color: #27ae60;
+}
+
+.number-box.wrong {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+
+/* Отображение результата */
+.result-display {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--hover-effect);
+    display: none;
+}
+
+.time-value {
+    color: var(--accent-color);
+}
+
+/* Таблица рекордов */
+.leaderboard {
+    background: var(--bg-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--hover-effect);
+    margin-top: 2rem;
+}
+
+.leaderboard h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.leaderboard-item {
+    padding: 0.8rem 1rem;
+    background: var(--card-bg);
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid var(--hover-effect);
+}
+
+.leaderboard-item:nth-child(1) {
+    color: #f1c40f;
+    font-size: 1.1rem;
+}
+
+.leaderboard-item:nth-child(2) {
+    color: #95a5a6;
+}
+
+.leaderboard-item:nth-child(3) {
+    color: #cd7f32;
+}
+
+/* Адаптивность для тренажёра реакции */
+@media (max-width: 768px) {
+    .reaction-trainer .type-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .reaction-trainer .type-btn {
+        padding: 0.8rem 0.5rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .reaction-trainer .type-btn i {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+    }
+    
+    .reaction-btn {
+        padding: 1.5rem 3rem;
+        font-size: 1.3rem;
+    }
+    
+    .color-grid {
+        max-width: 250px;
+    }
+    
+    .sequence-grid {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .reaction-trainer .type-btn span {
+        font-size: 0.8rem;
+    }
+    
+    .reaction-btn {
+        padding: 1.2rem 2rem;
+        font-size: 1.1rem;
+        min-width: 150px;
+    }
+    
+    .number-box {
+        font-size: 1.2rem;
+    }
+    
+    .leaderboard {
+        padding: 1rem;
+    }
+}
+
+/* Стили для кнопки остановки игры */
+.control-btn.stop {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.control-btn.stop:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+/* Стили для целевого цвета в цветовом тесте */
+.color-box.target {
+    border: 3px solid var(--text-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Улучшенные стили для числовой последовательности */
+.number-box.correct {
+    background: #2ecc71 !important;
+    color: white;
+    border-color: #27ae60;
+    transform: scale(0.95);
+}
+
+.number-box.wrong {
+    background: #e74c3c !important;
+    color: white;
+    border-color: #c0392b;
+    transform: scale(0.95);
+}
+
+/* Анимации для результатов */
+.result-display {
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.reaction-btn.ready {
+    animation: pulse 1s infinite;
+}
+
+/* ===== СТИЛИ ДЛЯ РАЗДЕЛА ИГР ===== */
+
+/* Контейнер вкладок игр */
+.games-tabs {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-top: 2rem;
+}
+
+/* Заголовок вкладок */
+.games-tabs .tabs-header {
+    display: flex;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--hover-effect);
+    overflow-x: auto;
+}
+
+/* Кнопки вкладок */
+.games-tabs .tab-btn {
+    flex: 1;
+    padding: 1.2rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+.games-tabs .tab-btn:hover {
+    background: var(--hover-effect);
+}
+
+.games-tabs .tab-btn.active {
+    background: var(--accent-color);
+    color: white;
+}
+
+/* Контент вкладок */
+.games-tabs .tabs-content {
+    padding: 0;
+}
+
+.games-tabs .tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.games-tabs .tab-content.active {
+    display: block;
+}
+
+/* Карточка игры */
+.game-card {
+    padding: 2rem;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.game-header h2 {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.game-header p {
+    opacity: 0.8;
+    font-size: 1.1rem;
+}
+
+/* ===== СТИЛИ ДЛЯ ТЕТРИСА ===== */
+
+.tetris-game {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Основная игровая область */
+.game-area {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--hover-effect);
+    margin-bottom: 1.5rem;
+}
+
+/* Новый макет тетриса */
+.tetris-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Боковые панели */
+.tetris-sidebar {
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Центральная панель */
+.tetris-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+/* Контейнер игрового поля */
+.tetris-board-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Игровое поле */
+.tetris-board {
+    width: 300px;
+    height: 600px;
+    background: var(--nav-bg);
+    border: 3px solid var(--accent-color);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    gap: 1px;
+    padding: 2px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Клетки поля */
+.cell {
+    background: var(--bg-color);
+    border-radius: 2px;
+    transition: all 0.1s ease;
+}
+
+.cell.filled {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Цвета фигур тетриса */
+.cell.i { background: #00f0f0; border-color: #00a0a0; }
+.cell.o { background: #f0f000; border-color: #a0a000; }
+.cell.t { background: #a000f0; border-color: #6000a0; }
+.cell.s { background: #00f000; border-color: #00a000; }
+.cell.z { background: #f00000; border-color: #a00000; }
+.cell.j { background: #0000f0; border-color: #0000a0; }
+.cell.l { background: #f0a000; border-color: #a06000; }
+
+/* Контейнер следующей фигуры */
+.next-piece-container {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+    text-align: center;
+}
+
+.next-piece-container h4 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+.next-piece {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--nav-bg);
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid var(--hover-effect);
+}
+
+/* Статистика игры */
+.game-stats {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--hover-effect);
+}
+
+.stat-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* Информация об управлении */
+.controls-info {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.controls-info h4 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    padding: 0.8rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.control-item:hover {
+    transform: translateX(5px);
+    background: var(--hover-effect);
+}
+
+.control-item span:first-child {
+    font-weight: 700;
+    color: var(--accent-color);
+    background: var(--hover-effect);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    min-width: 70px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+/* Советы по игре */
+.game-tips {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.game-tips h4 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.tip-item:hover {
+    transform: translateX(5px);
+    background: var(--hover-effect);
+}
+
+.tip-item:last-child {
+    margin-bottom: 0;
+}
+
+.tip-item i {
+    color: var(--accent-color);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.tip-item span {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Управление игрой */
+.game-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.control-btn {
+    padding: 1rem 2rem;
+    border: 2px solid var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    justify-content: center;
+    min-width: 140px;
+    max-width: 200px;
+}
+
+.control-btn:hover {
+    background: transparent;
+    color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.control-btn:disabled:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: none;
+}
+
+.control-btn.stop {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+
+.control-btn.stop:hover {
+    background: transparent;
+    color: #e74c3c;
+}
+
+/* Экран паузы */
+.game-pause {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.pause-content {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 3px solid var(--accent-color);
+}
+
+.pause-content h3 {
+    color: var(--accent-color);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Экран Game Over */
+.game-over {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-over-content {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    border: 3px solid var(--accent-color);
+}
+
+.game-over-content h3 {
+    color: #e74c3c;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.game-over-content p {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+/* ===== СТИЛИ ДЛЯ ЗАГЛУШЕК ===== */
+
+.coming-soon {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+.coming-soon i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.coming-soon h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* ===== АНИМАЦИИ ДЛЯ ТЕТРИСА ===== */
+
+@keyframes clearLine {
+    0% { background-color: var(--accent-color); }
+    50% { background-color: #ffffff; }
+    100% { background-color: var(--bg-color); }
+}
+
+.cell.clearing {
+    animation: clearLine 0.3s ease;
+}
+
+@keyframes dropPiece {
+    0% { transform: translateY(-10px); opacity: 0.7; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.cell.new-piece {
+    animation: dropPiece 0.2s ease;
+}
+
+@keyframes gameOverFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.game-over-flash {
+    animation: gameOverFlash 0.5s ease 3;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.level-indicator {
+    animation: pulse 2s infinite;
+}
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ ИГР ===== */
+
+@media (max-width: 1024px) {
+    .tetris-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .tetris-sidebar {
+        flex: 1;
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .tetris-center {
+        order: -1;
+        margin-bottom: 2rem;
+    }
+    
+    .left-sidebar, .right-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .left-sidebar > *, .right-sidebar > * {
+        flex: 1;
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .games-tabs .tabs-header {
+        flex-direction: column;
+    }
+    
+    .games-tabs .tab-btn {
+        min-width: auto;
+        padding: 1rem 0.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .game-card {
+        padding: 1.5rem;
+    }
+    
+    .tetris-board {
+        width: 250px;
+        height: 500px;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-btn {
+        max-width: none;
+        width: 100%;
+    }
+    
+    .coming-soon {
+        padding: 3rem 1rem;
+    }
+    
+    .coming-soon i {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .games-tabs .tab-btn span {
+        display: none;
+    }
+    
+    .games-tabs .tab-btn i {
+        font-size: 1.2rem;
+    }
+    
+    .tetris-board {
+        width: 200px;
+        height: 400px;
+    }
+    
+    .tetris-sidebar {
+        flex-direction: column;
+    }
+    
+    .left-sidebar, .right-sidebar {
+        flex-direction: column;
+    }
+    
+    .next-piece {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .control-item {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .control-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .game-over-content {
+        padding: 1.5rem;
+    }
+}
+
+/* Стили для очень маленьких экранов */
+@media (max-width: 360px) {
+    .tetris-board {
+        width: 180px;
+        height: 360px;
+    }
+    
+    .game-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .game-header p {
+        font-size: 1rem;
+    }
+}
+
+/* Улучшенные стили для состояния ховера на мобильных устройствах */
+@media (hover: none) {
+    .control-btn:hover {
+        transform: none;
+        background: var(--accent-color);
+        color: white;
+    }
+    
+    .control-btn.stop:hover {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .control-item:hover {
+        transform: none;
+        background: var(--bg-color);
+    }
+    
+    .tip-item:hover {
+        transform: none;
+        background: var(--bg-color);
+    }
+}
+
+/* Стили для темной темы - дополнительные корректировки */
+.dark-theme .cell {
+    border: 1px solid var(--hover-effect);
+}
+
+.dark-theme .tetris-board {
+    background: var(--card-bg);
+}
+
+.dark-theme .next-piece {
+    background: var(--card-bg);
+}
+
+/* Анимация появления игровых элементов */
+@keyframes slideInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.control-btn {
+    animation: slideInFromBottom 0.5s ease-out;
+}
+
+/* Специфические стили для кнопок управления в играх */
+#start-tetris {
+    animation-delay: 0.1s;
+}
+
+#pause-tetris {
+    animation-delay: 0.2s;
+}
+
+#reset-tetris {
+    animation-delay: 0.3s;
+}
+
+/* Индикатор уровня сложности */
+.level-indicator {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    background: var(--accent-color);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-left: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Подсветка активных элементов управления */
+.control-item span:first-child {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Эффект при наведении на клетки (для десктопов) */
+@media (hover: hover) {
+    .cell:hover {
+        filter: brightness(1.1);
+    }
+}
+
+/* ===== СТИЛИ ДЛЯ ИГРЫ "ПОИСК ПАР ЧИСЕЛ" ===== */
+
+.memory-game {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Игровое поле */
+.memory-board-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+    margin-bottom: 1.5rem;
+}
+
+.memory-board {
+    display: grid;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Размеры поля для разных уровней сложности */
+.memory-board.easy {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+}
+
+.memory-board.medium {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+}
+
+.memory-board.hard {
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+}
+
+/* Карточки с числами */
+.memory-card {
+    width: 70px;
+    height: 70px;
+    background: var(--accent-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.memory-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.memory-card .front,
+.memory-card .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-card .front {
+    background: var(--accent-color);
+    color: white;
+    transform: rotateY(0deg);
+}
+
+.memory-card .back {
+    background: var(--bg-color);
+    border: 2px solid var(--hover-effect);
+    color: var(--text-color);
+    transform: rotateY(180deg);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+/* Состояния карточек */
+.memory-card.flipped .front {
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .back {
+    transform: rotateY(0deg);
+}
+
+.memory-card.matched {
+    background: #27ae60;
+    cursor: default;
+    transform: scale(0.95);
+}
+
+.memory-card.matched .front {
+    background: #27ae60;
+}
+
+.memory-card.matched:hover {
+    transform: scale(0.95);
+}
+
+.memory-card.mismatch {
+    background: #e74c3c;
+    animation: shake 0.5s ease;
+}
+
+.memory-card.mismatch .front {
+    background: #e74c3c;
+}
+
+/* Анимации */
+@keyframes flip {
+    0% { transform: rotateY(0deg); }
+    50% { transform: rotateY(90deg); }
+    100% { transform: rotateY(180deg); }
+}
+
+.memory-card.flipped {
+    animation: flip 0.4s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes celebrate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.memory-card.matched {
+    animation: celebrate 0.5s ease;
+}
+
+/* Адаптивность для игры в память */
+@media (max-width: 768px) {
+    .memory-board-container {
+        padding: 1rem;
+    }
+    
+    .memory-card {
+        width: 60px;
+        height: 60px;
+        font-size: 1.3rem;
+    }
+    
+    .memory-card .back {
+        font-size: 1.5rem;
+    }
+    
+    .memory-board.easy {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .memory-board.medium {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(9, 1fr);
+    }
+    
+    .memory-board.hard {
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .memory-card {
+        width: 50px;
+        height: 50px;
+        font-size: 1.1rem;
+    }
+    
+    .memory-card .back {
+        font-size: 1.3rem;
+    }
+    
+    .difficulty-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .difficulty-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 360px) {
+    .memory-card {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+    
+    .memory-card .back {
+        font-size: 1.2rem;
+    }
+}
+
+/* Стили для кнопок сложности в игре "Память" */
+.difficulty-selection {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--hover-effect);
+}
+
+.difficulty-selection h3 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+.difficulty-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.difficulty-btn {
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    min-width: 120px;
+}
+
+.difficulty-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.difficulty-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 71, 59, 0.3);
+}
+
+.difficulty-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.difficulty-btn:disabled:hover {
+    border-color: var(--hover-effect);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Адаптивность для кнопок сложности */
+@media (max-width: 768px) {
+    .difficulty-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .difficulty-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .difficulty-selection {
+        padding: 1rem;
+    }
+    
+    .difficulty-btn {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== СТИЛИ ДЛЯ ИГРЫ "НАЙДИ ЛИШНЕЕ" ===== */
+
+.find-odd-game {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Статистика игры */
+.find-odd-game .game-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--hover-effect);
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.find-odd-game .info-item {
+    text-align: center;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+.find-odd-game .info-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: var(--hover-effect);
+    border-radius: 1px;
+}
+
+.find-odd-game .info-label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.find-odd-game .info-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-top: 0.2rem;
+}
+
+/* Вопрос */
+.question-container {
+    text-align: center;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--hover-effect);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.question-container h3 {
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Контейнер элементов - КОМПАКТНЫЙ РЕЖИМ при первом заходе */
+.elements-container.compact-mode {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    min-height: 60px; /* Маленькая высота при первом заходе */
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px dashed var(--hover-effect);
+}
+
+.elements-container.compact-mode::before {
+    content: "Элементы появятся здесь после начала игры";
+    color: var(--text-color);
+    opacity: 0.6;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Контейнер элементов - НОРМАЛЬНЫЙ РЕЖИМ во время игры */
+.elements-container:not(.compact-mode) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0.5rem;
+    min-height: 200px; /* Нормальная высота во время игры */
+}
+
+@media (min-width: 768px) {
+    .elements-container:not(.compact-mode) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Элемент для выбора */
+.odd-element {
+    background: var(--card-bg);
+    border: 3px solid var(--hover-effect);
+    border-radius: 12px;
+    padding: 1.5rem 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-height: 120px;
+}
+
+.odd-element:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.odd-element.correct {
+    background: #27ae60;
+    color: white;
+    border-color: #219652;
+    transform: scale(1.05);
+}
+
+.odd-element.wrong {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+    transform: scale(0.95);
+}
+
+.odd-element i {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.odd-element .element-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Обратная связь */
+.feedback {
+    text-align: center;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+    display: none;
+    animation: slideIn 0.3s ease;
+}
+
+.feedback.correct {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    display: block;
+}
+
+.feedback.wrong {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Управление игрой */
+.find-odd-game .game-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.find-odd-game .control-btn {
+    padding: 1rem 2rem;
+    min-width: 140px;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .elements-container:not(.compact-mode) {
+        grid-template-columns: repeat(2, 1fr);
+        min-height: 180px;
+    }
+    
+    .odd-element {
+        padding: 1rem 0.5rem;
+        min-height: 100px;
+    }
+    
+    .odd-element i {
+        font-size: 2rem;
+    }
+    
+    .odd-element .element-text {
+        font-size: 1rem;
+    }
+    
+    .find-odd-game .game-info {
+        max-width: 250px;
+    }
+    
+    .find-odd-game .info-value {
+        font-size: 1.3rem;
+    }
+    
+    .question-container h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* Стили для чисел в игре "Найди лишнее" */
+.element-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Улучшенные стили для кнопок сложности в игре "Память" */
+.difficulty-selection {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--hover-effect);
+}
+
+.difficulty-selection h3 {
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+.difficulty-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.difficulty-btn {
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    min-width: 120px;
+}
+
+.difficulty-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.difficulty-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 71, 59, 0.3);
+}
+
+.difficulty-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.difficulty-btn:disabled:hover {
+    border-color: var(--hover-effect);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Адаптивность для кнопок сложности */
+@media (max-width: 768px) {
+    .difficulty-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .difficulty-btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .difficulty-selection {
+        padding: 1rem;
+    }
+    
+    .difficulty-btn {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Улучшенные стили для игры "Найди лишнее" */
+.find-odd-game .game-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--hover-effect);
+}
+
+.elements-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+    padding: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .elements-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .elements-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.odd-element {
+    background: var(--card-bg);
+    border: 3px solid var(--hover-effect);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    min-height: 120px;
+}
+
+.odd-element:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.odd-element.correct {
+    background: #27ae60;
+    color: white;
+    border-color: #219652;
+    transform: scale(1.05);
+}
+
+.odd-element.wrong {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+    transform: scale(0.95);
+}
+
+.odd-element i {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.odd-element .element-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.question-container {
+    text-align: center;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: var(--card-bg);
+    border-radius: 10px;
+    border: 2px solid var(--hover-effect);
+}
+
+.question-container h3 {
+    color: var(--accent-color);
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+/* ===== НОВЫЙ МАКЕТ ТРЕНАЖЁРОВ ===== */
+
+/* Основной контейнер нового макета */
+.spelling-trainer.new-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Основной контент */
+.trainer-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Область упражнения */
+.exercise-area {
+    background: var(--card-bg);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    border: 2px solid var(--hover-effect);
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Боковая панель */
+.stats-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Карточка статистики */
+.stats-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.stats-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 10px;
+    border: 1px solid var(--hover-effect);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateX(5px);
+    border-color: var(--accent-color);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.correct {
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+}
+
+.stat-icon.wrong {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.stat-icon.total {
+    background: rgba(110, 71, 59, 0.2);
+    color: var(--accent-color);
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* Карточка информации */
+.info-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.info-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.info-content {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+/* Улучшенное отображение слова */
+.word-display {
+    width: 100%;
+}
+
+.word-with-gaps {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    letter-spacing: 0.3em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.word-hint {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+/* Улучшенные инпуты для пропусков */
+.gap-input {
+    width: 60px;
+    height: 70px;
+    border: 3px solid var(--accent-color);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.gap-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background: var(--card-bg);
+    box-shadow: 0 0 20px rgba(110, 71, 59, 0.3);
+    transform: scale(1.05);
+}
+
+.gap-input.correct-gap {
+    background: #27ae60;
+    color: white;
+    border-color: #219652;
+}
+
+.gap-input.wrong-gap {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+
+/* Адаптивность для нового макета */
+@media (max-width: 1024px) {
+    .spelling-trainer.new-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .stats-sidebar {
+        order: -1;
+    }
+    
+    .stats-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        flex: 1;
+        min-width: 200px;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+    
+    .stat-info {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .exercise-area {
+        padding: 2rem 1rem;
+        min-height: 250px;
+    }
+    
+    .word-with-gaps {
+        font-size: 2.2rem;
+        letter-spacing: 0.2em;
+    }
+    
+    .gap-input {
+        width: 50px;
+        height: 60px;
+        font-size: 2rem;
+    }
+    
+    .stats-grid {
+        flex-direction: column;
+    }
+    
+    .stat-item {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .trainer-controls {
+        flex-direction: column;
+    }
+    
+    .control-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .word-with-gaps {
+        font-size: 1.8rem;
+        letter-spacing: 0.1em;
+    }
+    
+    .gap-input {
+        width: 40px;
+        height: 50px;
+        font-size: 1.6rem;
+    }
+    
+    .stat-item {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* Обновляем управление */
+.trainer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ===== ОБЩИЕ СТИЛИ ДЛЯ ВСЕХ ТРЕНАЖЁРОВ ===== */
+
+.new-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.trainer-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.exercise-area {
+    background: var(--card-bg);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    border: 2px solid var(--hover-effect);
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stats-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Карточка статистики */
+.stats-card, .leaderboard-card, .info-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.stats-card h3, .leaderboard-card h3, .info-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 10px;
+    border: 1px solid var(--hover-effect);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateX(5px);
+    border-color: var(--accent-color);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.stat-icon.correct { background: rgba(39, 174, 96, 0.2); color: #27ae60; }
+.stat-icon.wrong { background: rgba(231, 76, 60, 0.2); color: #e74c3c; }
+.stat-icon.total { background: rgba(110, 71, 59, 0.2); color: var(--accent-color); }
+.stat-icon.level { background: rgba(155, 89, 182, 0.2); color: #9b59b6; }
+.stat-icon.best { background: rgba(241, 196, 15, 0.2); color: #f1c40f; }
+.stat-icon.average { background: rgba(52, 152, 219, 0.2); color: #3498db; }
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* ===== СТИЛИ ДЛЯ ТАБЛИЦЫ УМНОЖЕНИЯ ===== */
+
+.level-settings {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.level-settings h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.level-options {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.level-btn {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.level-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.level-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.current-example {
+    width: 100%;
+}
+
+.example-text {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+}
+
+.user-answer input {
+    width: 200px;
+    padding: 1.5rem;
+    border: 3px solid var(--hover-effect);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.user-answer input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(110, 71, 59, 0.3);
+}
+
+/* ===== СТИЛИ ДЛЯ СКОРОСТИ РЕАКЦИИ ===== */
+
+.game-type {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.game-type h3 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.type-options {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.type-btn {
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.type-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.type-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+/* Тест на клик */
+.reaction-btn {
+    padding: 2rem 4rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 15px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.reaction-btn.ready {
+    background: #2ecc71;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+}
+
+/* Числовая последовательность */
+.sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin: 2rem 0;
+    max-width: 300px;
+}
+
+.number-box {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-bg);
+    border: 2px solid var(--hover-effect);
+    border-radius: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.number-box:hover {
+    background: var(--hover-effect);
+    transform: translateY(-2px);
+}
+
+.number-box.correct {
+    background: #2ecc71;
+    color: white;
+    border-color: #27ae60;
+}
+
+.number-box.wrong {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+}
+
+/* Таблица рекордов */
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.leaderboard-item {
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid var(--hover-effect);
+}
+
+.leaderboard-item:nth-child(1) { color: #f1c40f; font-size: 1.1rem; }
+.leaderboard-item:nth-child(2) { color: #95a5a6; }
+.leaderboard-item:nth-child(3) { color: #cd7f32; }
+
+/* Результаты */
+.result-display {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    border: 1px solid var(--hover-effect);
+    display: none;
+}
+
+.time-value {
+    color: var(--accent-color);
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+
+@media (max-width: 1024px) {
+    .new-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .stats-sidebar {
+        order: -1;
+    }
+    
+    .stats-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        flex: 1;
+        min-width: 200px;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+    
+    .stat-info {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .exercise-area {
+        padding: 2rem 1rem;
+        min-height: 250px;
+    }
+    
+    .example-text {
+        font-size: 2.5rem;
+    }
+    
+    .user-answer input {
+        width: 150px;
+        padding: 1.2rem;
+        font-size: 1.8rem;
+    }
+    
+    .reaction-btn {
+        padding: 1.5rem 3rem;
+        font-size: 1.3rem;
+    }
+    
+    .sequence-grid {
+        max-width: 250px;
+    }
+    
+    .number-box {
+        font-size: 1.5rem;
+    }
+    
+    .stats-grid {
+        flex-direction: column;
+    }
+    
+    .stat-item {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .type-options, .level-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .type-btn, .level-btn {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+    }
+    
+    .trainer-controls {
+        flex-direction: column;
+    }
+    
+    .control-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .example-text {
+        font-size: 2rem;
+    }
+    
+    .user-answer input {
+        width: 120px;
+        padding: 1rem;
+        font-size: 1.5rem;
+    }
+    
+    .reaction-btn {
+        padding: 1.2rem 2rem;
+        font-size: 1.1rem;
+        min-width: 150px;
+    }
+    
+    .number-box {
+        font-size: 1.2rem;
+    }
+    
+    .stat-item {
+        padding: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.3rem;
+    }
+}
+
+/* ===== ИСПРАВЛЕНИЯ ДЛЯ ТРЕНАЖЁРА РЕАКЦИИ ===== */
+
+/* Контейнер выбора игры - центрирование */
+.game-type {
+    text-align: center;
+    margin-bottom: 1rem;
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.game-type h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    font-size: 1.3rem;
+}
+
+.type-options {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Улучшенные кнопки выбора игры */
+.type-btn {
+    padding: 1.2rem 1.8rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 200px;
+    justify-content: center;
+}
+
+.type-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.type-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 71, 59, 0.3);
+}
+
+.type-btn i {
+    font-size: 1.4rem;
+}
+
+/* Область упражнения для игр реакции */
+.reaction-trainer .exercise-area {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 2px solid var(--hover-effect);
+    text-align: center;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+/* Улучшенная кнопка реакции */
+.reaction-btn {
+    padding: 2rem 4rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 15px;
+    background: var(--nav-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 250px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.reaction-btn.ready {
+    background: #27ae60;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+}
+
+.reaction-btn:active {
+    transform: scale(0.98);
+}
+
+/* Улучшенная числовая сетка */
+.sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+    max-width: 320px;
+}
+
+.number-box {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color);
+    border: 3px solid var(--hover-effect);
+    border-radius: 12px;
+    font-size: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.number-box:hover {
+    background: var(--hover-effect);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.number-box.correct {
+    background: #27ae60;
+    color: white;
+    border-color: #219652;
+    transform: scale(0.95);
+}
+
+.number-box.wrong {
+    background: #e74c3c;
+    color: white;
+    border-color: #c0392b;
+    transform: scale(0.95);
+}
+
+/* Улучшенные инструкции */
+.game-instructions {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.game-instructions p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* Улучшенные результаты */
+.result-display {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    padding: 1.2rem;
+    background: var(--bg-color);
+    border-radius: 10px;
+    border: 2px solid var(--hover-effect);
+    display: none;
+    width: 100%;
+    max-width: 300px;
+}
+
+.time-value {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* ===== ИСПРАВЛЕНИЯ ДЛЯ ТАБЛИЦЫ УМНОЖЕНИЯ ===== */
+
+.multiplication-trainer .level-settings {
+    text-align: center;
+    margin-bottom: 1rem;
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+}
+
+.multiplication-trainer .level-settings h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    font-size: 1.3rem;
+}
+
+.level-options {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.level-btn {
+    padding: 1rem 1.8rem;
+    border: 2px solid var(--hover-effect);
+    background: var(--bg-color);
+    color: var(--text-color);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.level-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.level-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(110, 71, 59, 0.3);
+}
+
+/* Улучшенное поле ввода для умножения */
+.multiplication-trainer .user-answer input {
+    width: 200px;
+    padding: 1.5rem;
+    border: 3px solid var(--hover-effect);
+    border-radius: 12px;
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-size: 2.2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.multiplication-trainer .user-answer input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(110, 71, 59, 0.3);
+    transform: scale(1.02);
+}
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ ИСПРАВЛЕНИЙ ===== */
+
+@media (max-width: 768px) {
+    .game-type, .multiplication-trainer .level-settings {
+        padding: 1.2rem;
+    }
+    
+    .type-btn, .level-btn {
+        padding: 1rem 1.2rem;
+        min-width: 160px;
+        font-size: 0.9rem;
+    }
+    
+    .type-btn i, .level-btn i {
+        font-size: 1.2rem;
+    }
+    
+    .reaction-btn {
+        padding: 1.5rem 3rem;
+        font-size: 1.3rem;
+        min-width: 200px;
+    }
+    
+    .sequence-grid {
+        max-width: 280px;
+        gap: 0.8rem;
+    }
+    
+    .number-box {
+        width: 70px;
+        height: 70px;
+        font-size: 1.7rem;
+    }
+    
+    .multiplication-trainer .user-answer input {
+        width: 160px;
+        padding: 1.2rem;
+        font-size: 1.8rem;
+    }
+    
+    .type-options, .level-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .type-btn, .level-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .type-btn, .level-btn {
+        min-width: 140px;
+        padding: 0.9rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .reaction-btn {
+        padding: 1.2rem 2rem;
+        font-size: 1.2rem;
+        min-width: 180px;
+    }
+    
+    .sequence-grid {
+        max-width: 240px;
+        gap: 0.6rem;
+    }
+    
+    .number-box {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .multiplication-trainer .user-answer input {
+        width: 140px;
+        padding: 1rem;
+        font-size: 1.6rem;
+    }
+    
+    .game-instructions p {
+        font-size: 1.1rem;
+    }
+    
+    .result-display {
+        font-size: 1.2rem;
+        padding: 1rem;
+    }
+}
+
+/* ===== ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ ===== */
+
+/* Основной макет калькуляторов */
+.calculator-card.new-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.trainer-main-content {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--hover-effect);
+    transition: all 0.3s ease;
+}
+
+.trainer-main-content:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stats-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.stats-card, .info-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--hover-effect);
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover, .info-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.stats-card h3, .info-card h3 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Стили для простого калькулятора */
+.calculator-header {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.calculator-header h2 {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+.calculator-header p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.calculator {
+    background: var(--bg-color);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.calculator-display {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    text-align: right;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--hover-effect);
+}
+
+.previous-operation {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    min-height: 1rem;
+}
+
+.current-operation {
+    font-size: 1.8rem;
+    font-weight: 600;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.calc-btn {
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--hover-effect);
+}
+
+.calc-btn:hover {
+    transform: translateY(-2px);
+    background: var(--hover-effect);
+}
+
+.calc-btn:active {
+    transform: translateY(0);
+}
+
+/* Специальные стили для разных типов кнопок */
+.calc-btn.number {
+    background: var(--bg-color);
+}
+
+.calc-btn.operator {
+    background: var(--accent-color);
+    color: white;
+}
+
+.calc-btn.operator:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.calc-btn.equals {
+    background: var(--accent-color);
+    color: white;
+    grid-column: span 1;
+}
+
+.calc-btn.equals:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+.calc-btn.clear {
+    background: #e74c3c;
+    color: white;
+}
+
+.calc-btn.clear:hover {
+    background: #c0392b;
+}
+
+.calc-btn.zero {
+    grid-column: span 2;
+}
+
+/* Стили для калькулятора площадей */
+.area-calculator {
+    background: var(--bg-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.shape-selector {
+    margin-bottom: 1.5rem;
+}
+
+.shape-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.shape-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.shape-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.shape-btn.active {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+}
+
+.shape-btn i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.shape-inputs {
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    display: none;
+}
+
+.input-group.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.input-field {
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.input-field input {
+    width: 100%;
+    padding: 0.8rem;
+    padding-right: 3rem;
+    border: 1px solid var(--hover-effect);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(110, 71, 59, 0.2);
+}
+
+.input-field .unit {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-color);
+    opacity: 0.6;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.calculate-btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+}
+
+.result-area {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    border: 1px solid var(--hover-effect);
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.result-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.result-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    transition: transform 0.2s ease;
+}
+
+.result-unit {
+    font-size: 1rem;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.formula-info {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px dashed var(--hover-effect);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.formula-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.formula {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent-color);
+    background: var(--bg-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 5px;
+    border: 1px solid var(--hover-effect);
+}
+
+/* Стили для калькулятора процентов */
+.percentage-calculator {
+    background: var(--bg-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.calc-type-selector {
+    margin-bottom: 1.5rem;
+}
+
+.type-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.type-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid var(--hover-effect);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.type-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-color);
+}
+
+.type-btn.active {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: white;
+}
+
+.type-btn i {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.type-inputs {
+    display: none;
+    margin-bottom: 1.5rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.type-inputs.active {
+    display: block;
+}
+
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.calculation-explanation {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px dashed var(--hover-effect);
+    text-align: center;
+}
+
+.calculation-explanation .formula {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.result-percentage {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    border: 1px solid var(--hover-effect);
+}
+
+.result-percentage .result-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.result-percentage .result-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.result-details {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+.additional-info {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid var(--hover-effect);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--hover-effect);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.info-value {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+/* Стили для истории и дополнительной информации */
+.history-list, .results-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.history-item, .result-item {
+    padding: 0.8rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--hover-effect);
+    font-size: 0.9rem;
+    word-break: break-all;
+    transition: all 0.3s ease;
+}
+
+.history-item:hover, .result-item:hover {
+    transform: translateX(5px);
+    border-color: var(--accent-color);
+}
+
+.history-item:last-child, .result-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-content p {
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.info-content p:last-child {
+    margin-bottom: 0;
+}
+
+.info-content strong {
+    color: var(--accent-color);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.calc-btn:active {
+    animation: buttonPress 0.1s ease;
+}
+
+/* Сообщения об ошибках */
+.error-message {
+    display: none;
+    background: #e74c3c;
+    color: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность для нового макета */
+@media (max-width: 1024px) {
+    .calculator-card.new-layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .stats-sidebar {
+        order: -1;
+    }
+    
+    .stats-grid {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        flex: 1;
+        min-width: 200px;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+    
+    .stat-info {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .trainer-main-content {
+        padding: 1.5rem;
+    }
+    
+    .stats-card, .info-card {
+        padding: 1.2rem;
+    }
+    
+    .calculator {
+        max-width: 100%;
+    }
+    
+    .calculator-buttons {
+        gap: 0.4rem;
+    }
+    
+    .calc-btn {
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+    
+    .current-operation {
+        font-size: 1.5rem;
+    }
+    
+    .shape-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .shape-btn {
+        padding: 0.8rem 0.5rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .shape-btn i {
+        margin-bottom: 0;
+        font-size: 1.2rem;
+    }
+    
+    .area-calculator {
+        padding: 1rem;
+    }
+    
+    .result-area {
+        padding: 1rem;
+    }
+    
+    .result-value {
+        font-size: 1.5rem;
+    }
+    
+    .type-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .type-btn {
+        padding: 0.8rem 0.5rem;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .type-btn i {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+    }
+    
+    .input-row {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    
+    .percentage-calculator {
+        padding: 1rem;
+    }
+    
+    .result-percentage .result-value {
+        font-size: 1.5rem;
+    }
+    
+    .stats-grid {
+        flex-direction: column;
+    }
+    
+    .stat-item {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .trainer-controls {
+        flex-direction: column;
+    }
+    
+    .control-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator-card.new-layout {
+        gap: 1rem;
+    }
+    
+    .trainer-main-content {
+        padding: 1rem;
+    }
+    
+    .stats-card, .info-card {
+        padding: 1rem;
+    }
+    
+    .calc-btn {
+        padding: 0.7rem;
+        font-size: 0.9rem;
+    }
+    
+    .current-operation {
+        font-size: 1.3rem;
+    }
+    
+    .shape-btn span {
+        font-size: 0.8rem;
+    }
+    
+    .result-area {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .formula-info {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+    
+    .type-btn span {
+        font-size: 0.8rem;
+    }
+    
+    .type-btn i {
+        font-size: 1rem;
+    }
+    
+    .additional-info {
+        padding: 0.8rem;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+    }
+    
+    .history-item, .result-item {
+        padding: 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Стили для очень маленьких экранов */
+@media (max-width: 360px) {
+    .calculator-buttons {
+        gap: 0.3rem;
+    }
+    
+    .calc-btn {
+        padding: 0.6rem;
+        font-size: 0.8rem;
+    }
+    
+    .shape-btn {
+        padding: 0.6rem 0.3rem;
+    }
+    
+    .type-btn {
+        padding: 0.6rem 0.3rem;
+    }
+}
+
+/* Улучшенные стили для состояний */
+.input-field:focus-within label {
+    color: var(--accent-color);
+}
+
+.input-field:focus-within .unit {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+/* Плавные переходы для результатов */
+.result-value, .result-percentage .result-value {
+    transition: all 0.3s ease;
+}
+
+/* Стили для скроллбаров */
+.history-list::-webkit-scrollbar,
+.results-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track,
+.results-list::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb,
+.results-list::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 3px;
+}
+
+.history-list::-webkit-scrollbar-thumb:hover,
+.results-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-color);
+}
+
+/* ===== ИСПРАВЛЕННЫЕ СТИЛИ ДЛЯ КАЛЬКУЛЯТОРОВ ===== */
+
+.calculator-wrapper {
+    padding: 2rem 0;
+}
+
+.calculator-header-main {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+}
+
+.calculator-header-main h2 {
+    color: var(--accent-color);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.calculator-header-main p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Новый макет с тремя колонками */
+.calculator-card.new-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.history-sidebar,
+.info-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.calculator-main {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--hover-effect);
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Стили для основных результатов */
+.calculation-section {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px dashed var(--hover-effect);
+}
+
+.main-result-area,
+.main-result-percentage {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bg-color);
+    border-radius: 12px;
+    border: 2px solid var(--accent-color);
+}
+
+.result-value-large {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.result-unit-large {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.additional-info-compact {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--hover-effect);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--hover-effect);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+/* Убираем старые блоки результатов */
+.result-area,
+.result-percentage,
+.formula-info,
+.calculation-explanation {
+    display: none !important;
+}
+
+/* Адаптивность для нового макета */
+@media (max-width: 1200px) {
+    .calculator-card.new-layout {
+        grid-template-columns: 250px 1fr 250px;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .calculator-card.new-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "calculator"
+            "history"
+            "info";
+        gap: 1.5rem;
+    }
+    
+    .calculator-main {
+        grid-area: calculator;
+        min-height: 400px;
+    }
+    
+    .history-sidebar {
+        grid-area: history;
+    }
+    
+    .info-sidebar {
+        grid-area: info;
+    }
+    
+    .calculator-header-main h2 {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .calculator-wrapper {
+        padding: 1rem 0;
+    }
+    
+    .calculator-header-main {
+        margin-bottom: 1.5rem;
+    }
+    
+    .calculator-header-main h2 {
+        font-size: 1.5rem;
+    }
+    
+    .calculator-header-main p {
+        font-size: 1rem;
+    }
+    
+    .calculator-main {
+        padding: 1.5rem;
+        min-height: 350px;
+    }
+    
+    .calculator-card.new-layout {
+        padding: 0 0.5rem;
+        gap: 1rem;
+    }
+    
+    .result-value-large {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator-main {
+        padding: 1rem;
+    }
+    
+    .calculator-header-main h2 {
+        font-size: 1.3rem;
+    }
+    
+    .result-value-large {
+        font-size: 1.8rem;
+    }
+    
+    .info-row {
+        flex-direction: column;
+        gap: 0.3rem;
+        text-align: center;
+    }
+}
+
+/* Улучшенные стили для кнопок вычисления */
+.calculate-btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.calculate-btn:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Анимации для результатов */
+@keyframes resultAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-result-area,
+.main-result-percentage {
+    animation: resultAppear 0.5s ease-out;
+}
+
+/* Стили для истории вычислений площадей */
+.area-history .history-item {
+    padding: 0.8rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--hover-effect);
+    font-size: 0.9rem;
+    word-break: break-all;
+    transition: all 0.3s ease;
+}
+
+.area-history .history-item:hover {
+    transform: translateX(5px);
+    border-color: var(--accent-color);
+}
+
+.area-history .history-item:last-child {
+    margin-bottom: 0;
+}
